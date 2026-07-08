@@ -81,6 +81,8 @@
             border-radius: 5px;
             transition: all 0.3s ease;
             box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+            cursor: pointer;
+            border: none;
         }
 
         .btn-cta:hover {
@@ -175,15 +177,13 @@
             transition: transform 0.3s ease;
         }
 
-        /* Mantém o sutil movimento para cima do card inteiro */
         .card:hover { 
             transform: translateY(-5px); 
         }
 
-        /* Nova estilização para suportar o Zoom da imagem */
         .card-img-wrapper {
             height: 200px;
-            overflow: hidden; /* Recorta a imagem para ela não vazar do card no zoom */
+            overflow: hidden;
             position: relative;
         }
 
@@ -192,12 +192,11 @@
             height: 100%;
             background-size: cover;
             background-position: center;
-            transition: transform 0.5s ease; /* Cria o efeito suave de zoom */
+            transition: transform 0.5s ease;
         }
 
-        /* Disparador do efeito de zoom quando o mouse passa pelo Card */
         .card:hover .card-img {
-            transform: scale(1.12); /* Aumenta a imagem interna em 12% */
+            transform: scale(1.12);
         }
 
         .card-content { padding: 25px; }
@@ -211,6 +210,105 @@
         .card-content p {
             color: #b3b3b3;
             font-size: 0.95rem;
+        }
+
+        /* --- ESTILIZAÇÃO DO MODAL --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.85);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-content {
+            background-color: #222;
+            border: 2px solid #d4af37;
+            border-radius: 12px;
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
+            transform: translateY(-50px);
+            transition: transform 0.4s ease;
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.8rem;
+            color: #666;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .modal-close:hover {
+            color: #d4af37;
+        }
+
+        .modal-content i.fa-calendar-star {
+            font-size: 3rem;
+            color: #d4af37;
+            margin-bottom: 15px;
+        }
+
+        .modal-content h2 {
+            color: #d4af37;
+            font-size: 2rem;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .modal-content p {
+            color: #e0e0e0;
+            font-size: 1.05rem;
+            margin-bottom: 20px;
+        }
+
+        .modal-info {
+            background-color: #1a1a1a;
+            padding: 15px;
+            border-radius: 6px;
+            border-left: 4px solid #d4af37;
+            text-align: left;
+            margin-bottom: 25px;
+        }
+
+        .modal-info div {
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+            color: #b3b3b3;
+        }
+
+        .modal-info div strong {
+            color: #fff;
+        }
+
+        .modal-info div i {
+            color: #d4af37;
+            margin-right: 10px;
+            width: 20px;
         }
 
         /* Rodapé */
@@ -271,8 +369,28 @@
     <header class="hero">
         <h1 id="animar-titulo">Carros Antigos</h1>
         <p>A paixão pelo antigomobilismo, o ronco dos motores clássicos e a beleza das curvas que fizeram história.</p>
-        <a href="#garagem-slider" class="btn-cta">Explorar Garagem</a>
+        <!-- Alterado o link para um botão id que aciona o modal -->
+        <button id="btn-abrir-modal" class="btn-cta">Explorar Garagem</button>
     </header>
+
+    <!-- --- ESTRUTURA DO MODAL --- -->
+    <div class="modal-overlay" id="modal-feira">
+        <div class="modal-content">
+            <span class="modal-close" id="btn-fechar-modal">&times;</span>
+            <i class="fa-solid fa-calendar-check" style="font-size: 3rem; color: #d4af37; margin-bottom: 15px;"></i>
+            <h2>Feira de Carros Antigos</h2>
+            <p>Prepare-se para uma viagem no tempo! Venha conferir de perto as maiores relíquias automotivas, conversar com colecionadores e viver a nostalgia sobre quatro rodas.</p>
+            
+            <div class="modal-info">
+                <div><i class="fa-solid fa-calendar-days"></i><strong>Data:</strong> Próximo Sábado e Domingo</div>
+                <div><i class="fa-solid fa-clock"></i><strong>Horário:</strong> 09h às 18h</div>
+                <div><i class="fa-solid fa-location-dot"></i><strong>Local:</strong> Pavilhão de Exposições Central</div>
+                <div><i class="fa-solid fa-ticket"></i><strong>Entrada:</strong> Gratuita (Solidária: 1kg de alimento)</div>
+            </div>
+
+            <button class="btn-cta" id="btn-modal-ok" style="padding: 10px 30px; font-size: 0.95rem;">Garantir Presença</button>
+        </div>
+    </div>
 
     <section id="garagem-slider" class="slider-container">
         <div class="slider" id="slider">
@@ -396,6 +514,42 @@
         container.addEventListener('mouseleave', iniciarSlider);
 
         iniciarSlider();
+
+        /* --- SCRIPT DO MODAL --- */
+        const modal = document.getElementById('modal-feira');
+        const btnAbrir = document.getElementById('btn-abrir-modal');
+        const btnFechar = document.getElementById('btn-fechar-modal');
+        const btnOk = document.getElementById('btn-modal-ok');
+
+        // Função para abrir o modal
+        btnAbrir.addEventListener('click', () => {
+            modal.classList.add('active');
+        });
+
+        // Função para fechar o modal (no X)
+        btnFechar.addEventListener('click', () => {
+            modal.classList.remove('active');
+            scrollParaGaleria();
+        });
+
+        // Função para fechar o modal (no botão CTA do modal)
+        btnOk.addEventListener('click', () => {
+            modal.classList.remove('active');
+            scrollParaGaleria();
+        });
+
+        // Fechar se o usuário clicar fora do conteúdo do modal
+        window.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.classList.remove('active');
+                scrollParaGaleria();
+            }
+        });
+
+        // Função auxiliar para rolar a tela até o slider após interagir com o modal
+        function scrollParaGaleria() {
+            document.getElementById('garagem-slider').scrollIntoView({ behavior: 'smooth' });
+        }
     </script>
 </body>
 </html>
