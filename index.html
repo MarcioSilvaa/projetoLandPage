@@ -163,7 +163,7 @@
 
         .grid-cards {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
             gap: 30px;
         }
 
@@ -175,12 +175,29 @@
             transition: transform 0.3s ease;
         }
 
-        .card:hover { transform: translateY(-5px); }
+        /* Mantém o sutil movimento para cima do card inteiro */
+        .card:hover { 
+            transform: translateY(-5px); 
+        }
+
+        /* Nova estilização para suportar o Zoom da imagem */
+        .card-img-wrapper {
+            height: 200px;
+            overflow: hidden; /* Recorta a imagem para ela não vazar do card no zoom */
+            position: relative;
+        }
 
         .card-img {
-            height: 200px;
+            width: 100%;
+            height: 100%;
             background-size: cover;
             background-position: center;
+            transition: transform 0.5s ease; /* Cria o efeito suave de zoom */
+        }
+
+        /* Disparador do efeito de zoom quando o mouse passa pelo Card */
+        .card:hover .card-img {
+            transform: scale(1.12); /* Aumenta a imagem interna em 12% */
         }
 
         .card-content { padding: 25px; }
@@ -283,27 +300,47 @@
     <section id="galeria" class="features">
         <h2>Ícones do Passado</h2>
         <div class="grid-cards">
+            
             <div class="card">
-                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1583121274602-3e2820c69888?q=80&w=600');"></div>
+                <div class="card-img-wrapper">
+                    <div class="card-img" style="background-image: url('./imagem/imagem1.jpg');"></div>
+                </div>
                 <div class="card-content">
                     <h3>Esportivos Clássicos</h3>
                     <p>Modelos que definiram gerações nas pistas e nas ruas. O casamento perfeito entre potência bruta e design aerodinâmico vintage.</p>
                 </div>
             </div>
+            
             <div class="card">
-                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=600');"></div>
+                <div class="card-img-wrapper">
+                    <div class="card-img" style="background-image: url('./imagem/imagem2.jpg');"></div>
+                </div>
                 <div class="card-content">
                     <h3>Muscle Cars</h3>
                     <p>A era de ouro dos motores V8 americanos. Força, imponência e uma presença inconfundível que ainda domina os olhares por onde passa.</p>
                 </div>
             </div>
+            
             <div class="card">
-                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?q=80&w=600');"></div>
+                <div class="card-img-wrapper">
+                    <div class="card-img" style="background-image: url('./imagem/imagem3.jpg');"></div>
+                </div>
                 <div class="card-content">
                     <h3>Cultura de Restauração</h3>
                     <p>A arte de trazer o passado de volta à vida. Conheça as histórias de dedicação por trás de cada parafuso polido e pintura original.</p>
                 </div>
             </div>
+
+            <div class="card">
+                <div class="card-img-wrapper">
+                    <div class="card-img" style="background-image: url('./imagem/imagem4.jpg');"></div>
+                </div>
+                <div class="card-content">
+                    <h3>Raridades Exclusivas</h3>
+                    <p>Modelos de produção limitada com detalhes sob medida. Verdadeiras joias da engenharia que se tornaram o sonho de grandes colecionadores.</p>
+                </div>
+            </div>
+
         </div>
     </section>
 
